@@ -18,7 +18,10 @@ export function buildCvMenuSections(resume: ResumeSchema, isDesktopTimeline: boo
 
   const sections: CvMenuSection[] = [];
   sections.push(buildProfileSection(resume));
-  sections.push(buildExperienceSection(experience.getWork(), experience.getProjects(), isDesktopTimeline));
+  const experienceSection = buildExperienceSection(experience.getWork(), experience.getProjects(), isDesktopTimeline);
+  if (experienceSection) {
+    sections.push(experienceSection);
+  }
 
   const skillsSection = buildSkillsSection(resume);
   if (skillsSection) {
@@ -94,8 +97,11 @@ function buildExperienceSection(
   work: ReturnType<Experience['getWork']>,
   projects: ReturnType<Experience['getProjects']>,
   isDesktopTimeline: boolean
-): CvMenuSection {
+): CvMenuSection | null {
   const workExperience = [...work, ...projects].toSorted(Experience.byDateDescending);
+  if (workExperience.length === 0) {
+    return null;
+  }
 
   return {
     id: 'experience',
@@ -176,7 +182,7 @@ function buildEducationSection(
     const educationEndDate = resume.education
       ?.map((entry) => entry.endDate)
       .filter((value): value is string => Boolean(value))
-      .map((value) => new Date(value))
+      .map((value) => Experience.parseDate(value))
       .filter((value) => !Number.isNaN(value.getTime()))
       .reduce<Date | undefined>((latest, current) => {
         if (!latest) {

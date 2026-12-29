@@ -32,6 +32,20 @@ export class Experience {
     return this.resume.volunteer?.map((volunteer) => this.getVolunteeringDetails(volunteer)) ?? [];
   }
 
+  /**
+   * Parse a CV date. `YYYY`, `YYYY-MM` and `YYYY-MM-DD` mean that calendar day
+   * wherever the visitor is. The Date constructor alone would read them as UTC,
+   * which is the previous day west of Greenwich.
+   */
+  public static parseDate(dateString?: string): Date {
+    if (dateString === undefined) {
+      return new Date(NaN);
+    }
+    const isCalendarDate = /^\d{4}(-\d{2}){0,2}$/.test(dateString);
+    // A date with a time and no offset is read as local time.
+    return new Date(isCalendarDate ? `${dateString}${'-01-01'.slice(dateString.length - 4)}T00:00` : dateString);
+  }
+
   public static byDateDescending(a: TimelineItem, b: TimelineItem): number {
     return new Date(b.date!).getTime() - new Date(a.date!).getTime();
   }
@@ -40,19 +54,10 @@ export class Experience {
     if (dateString === undefined) {
       return 'present';
     }
-    const date = new Date(dateString);
+    const date = Experience.parseDate(dateString);
     if (isNaN(date.getTime())) {
-      // The standard states that if a date string is invalid,
-      // the Date constructor should return an "Invalid Date" object,
-      // which has a getTime() method that returns NaN.
-      // If this happens, we just return the original string.
-      // A reasonable use cases for this:
-      // - if the date string is just a year, e.g. "2020",
-      //    which is valid according to the schema but not a valid
-      //    date string for the Date constructor. 
-      // - if the date string is "now" or "present", which are commonly
-      //   used in resumes to indicate current employment, but are not
-      //   valid date strings for the Date constructor.
+      // Keep text such as "now" or "present", which resumes commonly use
+      // for current employment, as it was written.
       return dateString;
     }
     return date.toLocaleDateString(undefined, { year: 'numeric' });
@@ -61,7 +66,7 @@ export class Experience {
   public static duration(timelineItems: TimelineItem[], endDate: Date = new Date()): number {
     const endYear = endDate.getFullYear();
     const startYears = timelineItems.map((period) => period.date ? new Date(period.date).getFullYear() : endYear);
-    const earliestYear = startYears.reduce((earliestYear, currentYearToCheck) => (currentYearToCheck < earliestYear) ? currentYearToCheck : earliestYear);
+    const earliestYear = startYears.reduce((earliestYear, currentYearToCheck) => (currentYearToCheck < earliestYear) ? currentYearToCheck : earliestYear, endYear);
     const careerDuration = endYear - earliestYear;
     return careerDuration;
   }
@@ -69,7 +74,7 @@ export class Experience {
   private getWorkDetails(work: ResumeWorkSchema): TimelineItem {
     return {
       title: `${this.formatYear(work.startDate)} - ${this.formatYear(work.endDate)}`,
-      date: new Date(work.startDate!),
+      date: Experience.parseDate(work.startDate),
       cardTitle: `${work.position ?? 'UNSPECIFIED'} at ${work.name ?? 'UNSPECIFIED EMPLOYER'}`,
       cardSubtitle: work.summary,
       timelineContent: (
@@ -87,7 +92,7 @@ export class Experience {
   private getProjectDetails(project: ResumeProjectSchema): TimelineItem {
     return {
       title: `${this.formatYear(project.startDate)} - ${this.formatYear(project.endDate)}`,
-      date: new Date(project.startDate!),
+      date: Experience.parseDate(project.startDate),
       cardTitle: `${project.name ?? 'UNSPECIFIED PROJECT'}`,
       cardSubtitle: `${project.type ? (project.type.charAt(0).toUpperCase() + project.type.slice(1)) : 'Project'}${project.entity ? ' with ' + project.entity : ''}`,
       timelineContent: (
@@ -105,7 +110,7 @@ export class Experience {
   private getEducationDetails(education: ResumeEducationSchema): TimelineItem {
     return {
       title: `${this.formatYear(education.startDate)} - ${this.formatYear(education.endDate)}`,
-      date: new Date(education.startDate!),
+      date: Experience.parseDate(education.startDate),
       cardTitle: `${education.studyType ?? 'UNSPECIFIED'} of ${education.area ?? 'UNSPECIFIED AREA'} at ${education.institution ?? 'UNSPECIFIED INSTITUTION'}`,
       items: education.courses?.map((course: string) => ({
         cardDetailedText: course
@@ -116,7 +121,7 @@ export class Experience {
   private getAwardDetails(award: ResumeAwardSchema): TimelineItem {
     return {
       title: `${this.formatYear(award.date)}`,
-      date: new Date(award.date!),
+      date: Experience.parseDate(award.date),
       cardTitle: `${award.title ?? 'UNSPECIFIED TITLE'} at ${award.awarder ?? 'UNSPECIFIED AWARDER'}`,
       cardSubtitle: award.summary,
       items: []
@@ -126,7 +131,7 @@ export class Experience {
   private getVolunteeringDetails(volunteer: ResumeWorkSchema): TimelineItem {
     return {
       title: `${this.formatYear(volunteer.startDate)} - ${this.formatYear(volunteer.endDate)}`,
-      date: new Date(volunteer.startDate!),
+      date: Experience.parseDate(volunteer.startDate),
       cardTitle: `${volunteer.position ?? 'UNSPECIFIED'} at ${volunteer.organization ?? 'UNSPECIFIED ORGANIZATION'}`,
       cardSubtitle: volunteer.summary,
       hasNestedItems: volunteer.highlights && volunteer.highlights.length > 0,
