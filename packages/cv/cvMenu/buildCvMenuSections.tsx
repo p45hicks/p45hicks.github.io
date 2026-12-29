@@ -1,11 +1,10 @@
-import type {
-  ResumeProfileSchema,
-  ResumeSchema
-} from '..';
+import type { ResumeSchema } from '..';
 
 import { CareerEntry } from '../CareerEntry';
 import { Experience } from '../Experience';
+import { buildAwardsSection } from '../sections/awards';
 import { buildInterestsSection } from '../sections/interests';
+import { buildProfileSection } from '../sections/profile';
 import { buildReferencesSection } from '../sections/references';
 import { buildSkillsSection } from '../sections/skills';
 
@@ -17,7 +16,11 @@ export function buildCvMenuSections(resume: ResumeSchema): CvMenuSection[] {
   const experience = new Experience(resume);
 
   const sections: CvMenuSection[] = [];
-  sections.push(buildProfileSection(resume));
+  const profileSection = buildProfileSection(resume);
+  if (profileSection) {
+    sections.push(profileSection);
+  }
+
   const experienceSection = buildExperienceSection(experience);
   if (experienceSection) {
     sections.push(experienceSection);
@@ -43,54 +46,12 @@ export function buildCvMenuSections(resume: ResumeSchema): CvMenuSection[] {
     sections.push(referencesSection);
   }
 
-  const awardsSection = buildAwardsSection(experience.getAwards());
+  const awardsSection = buildAwardsSection(resume);
   if (awardsSection) {
     sections.push(awardsSection);
   }
 
   return sections;
-}
-
-function buildProfileSection(resume: ResumeSchema): CvMenuSection {
-  return {
-    id: 'profile',
-    title: 'Profile',
-    menu: (
-      <CvSectionMenuSummary
-        label={resume.basics?.name ?? 'Basic Info'}
-        meta={resume.basics?.label ?? 'Profile'}
-      />
-    ),
-    content: (
-      <div className='grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-4 items-start'>
-        <div>
-          <div className='text-2xl font-bold'>{resume.basics?.name}</div>
-          <div>{resume.basics?.label}</div>
-          <div className='mt-2'>{resume.basics?.email}</div>
-          <div>{resume.basics?.phone}</div>
-          {resume.basics?.summary && <p className='mt-3'>{resume.basics.summary}</p>}
-          {resume.basics?.profiles && resume.basics.profiles.length > 0 && <div className='mt-3 flex flex-wrap items-center gap-2'>
-            {resume.basics.profiles.map((profile: ResumeProfileSchema, index: number) => (
-              <div key={profile.url ?? `${profile.network}-${index}`}>
-                {profile.html ? (
-                  <div dangerouslySetInnerHTML={{ __html: profile.html }} />
-                ) : (
-                  <a href={profile.url} target='_blank' rel='noopener noreferrer'>{profile.network}</a>
-                )}
-              </div>
-            ))}
-          </div>}
-        </div>
-        {resume.basics?.image && (
-          <img
-            className='h-24 place-self-center rounded-md'
-            src={resume.basics.image}
-            alt={resume.basics?.name ?? 'Profile image'}
-          />
-        )}
-      </div>
-    )
-  };
 }
 
 function buildExperienceSection(experience: Experience): CvMenuSection | null {
@@ -125,24 +86,6 @@ function buildEducationSection(experience: Experience): CvMenuSection | null {
         />
       ),
       content: <CvTimeline entries={education} />
-    };
-  }
-
-  return null;
-}
-
-function buildAwardsSection(awards: CareerEntry[]): CvMenuSection | null {
-  if (awards.length > 0) {
-    return {
-      id: 'awards',
-      title: 'Awards',
-      menu: (
-        <CvSectionMenuSummary
-          label='Awards'
-          meta={`${awards.length} awards`}
-        />
-      ),
-      content: <CvTimeline entries={awards} />
     };
   }
 
