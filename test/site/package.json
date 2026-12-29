@@ -2,10 +2,6 @@
   "name": "@p45hicks/test-site",
   "version": "1.0.0",
   "type": "module",
-  "scripts": {
-    "lint": "eslint",
-    "lint:fix": "eslint --fix"
-  },
   "devDependencies": {
     "@p45hicks/site": "workspace:*"
   }

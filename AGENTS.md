@@ -13,9 +13,11 @@
 ## Common commands
 
 - Install deps: `bun install`
-- Typecheck: `bun run build`
+- Typecheck: `bun run typecheck`
+- Build: `bun run build`
 - Lint: `bun run lint`
 - Run tests: `bun test`
+- Find untested behaviour: `bun test --coverage`
 - Run tests matching a name: `bun test --test-name-pattern "pattern"`
 
 ## Testing Guidelines
