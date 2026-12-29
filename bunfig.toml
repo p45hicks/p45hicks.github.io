@@ -1,13 +1,5 @@
 [install]
 linker = "hoisted"
-[workspace]
-members = [
-  "packages/site",
-  "packages/cv",
-  "packages/undeploy",
-  "test/site",
-  "test/cv"
-]
 [test]
 root = "./test"
 preload = [

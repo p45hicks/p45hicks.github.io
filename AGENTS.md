@@ -16,12 +16,13 @@
 - Typecheck: `bun run build`
 - Lint: `bun run lint`
 - Run tests: `bun test`
-- Run tests matching a name: `node --test --test-name-pattern "pattern"`
+- Run tests matching a name: `bun test --test-name-pattern "pattern"`
 
 ## Testing Guidelines
 
 - Use TDD: create small, understandable, self-documenting tests for all new component code and present these tests to elicit confirmation of approach from me
 - Tests should be deterministic and isolated
+- Tests define behaviour. They live in separate packages (`test/*`), use only a package's public entry points (its `exports`), and know nothing about its internal files or classes. A refactor that keeps behaviour the same shouldn't need test changes
 
 ### ✅ Always
 - Run linting and testing before committing
