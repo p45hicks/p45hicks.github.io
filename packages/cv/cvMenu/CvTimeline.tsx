@@ -1,6 +1,8 @@
 import type { JSX } from 'react';
 import { Chrono, type TimelineProps } from 'react-chrono';
 
+import { useIsWideScreen } from './useIsWideScreen';
+
 /**
  * Shared CV timeline renderer.
  *
@@ -53,13 +55,15 @@ const CV_CHRONO_BASE_PROPS: Omit<TimelineProps, 'items' | 'mode'> = {
 
 type CvTimelineItems = NonNullable<TimelineProps['items']>;
 
-export function CvTimeline({ items, isDesktopTimeline }: { items: CvTimelineItems; isDesktopTimeline: boolean }): JSX.Element {
+export function CvTimeline({ items }: { items: CvTimelineItems }): JSX.Element {
+  const isWideScreen = useIsWideScreen();
+
   return (
     <div className='cv-timeline-wrap'>
       <div className='cv-timeline'>
         <Chrono
           {...CV_CHRONO_BASE_PROPS}
-          mode={isDesktopTimeline ? 'alternating' : 'vertical'}
+          mode={isWideScreen ? 'alternating' : 'vertical'}
           items={items}
         />
       </div>

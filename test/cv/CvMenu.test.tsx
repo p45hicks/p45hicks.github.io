@@ -5,7 +5,7 @@ import { MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import type { JSX } from 'react';
 import type { ResumeSchema } from '@kurone-kito/jsonresume-types';
-import { useCvMenuContributions } from '@p45hicks/cv';
+import { createCvSections } from '@p45hicks/cv';
 
 const email = 'ada@example.com';
 const position = 'Chief Widget Polisher';
@@ -20,7 +20,7 @@ const cv: ResumeSchema = {
  * This validates the CV module independently of site-level App composition.
  */
 function CvModuleRoutes({ resume = cv }: { resume?: ResumeSchema }): JSX.Element {
-  const sections = useCvMenuContributions(resume);
+  const sections = createCvSections(resume);
   const defaultPath = sections[0]?.path ?? '/profile';
 
   return (

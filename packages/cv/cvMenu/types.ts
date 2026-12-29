@@ -10,8 +10,3 @@ export interface CvMenuSection {
 export interface CvMenuContribution extends CvMenuSection {
   path: string;
 }
-
-export interface CvMenuSectionCacheEntry {
-  mobile?: CvMenuSection[];
-  desktop?: CvMenuSection[];
-}

@@ -5,7 +5,7 @@ import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
  *
  * Responsibilities:
  * - Render navigation and routes for already-composed section contributions.
- * - Manage mobile navigation expand/collapse behavior for those sections.
+ * - Manage the collapsible menu shown on narrow screens for those sections.
  *
  * This component is intentionally feature-agnostic.
  */
@@ -22,17 +22,17 @@ export interface AppSection {
  * Render the top-level navigation and route layout for contributed sections.
  *
  * Use this when module composition has already happened in a parent component,
- * and when shared mobile menu toggle/collapse behavior should be applied.
+ * and when the shared menu toggle/collapse behavior should be applied.
  */
 export default function App({ sections }: { sections: AppSection[] }): JSX.Element {
   const location = useLocation();
   const defaultPath = sections[0]?.path ?? '/about';
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const activeSection = sections.find((section) => section.path === location.pathname) ?? sections[0];
 
-  // Keep the mobile menu collapsed after navigation, regardless of how route changes occur.
+  // Keep the menu collapsed after navigation, regardless of how route changes occur.
   useEffect(() => {
-    setIsMobileMenuOpen(false);
+    setIsMenuOpen(false);
   }, [location.pathname]);
 
   return (
@@ -42,28 +42,28 @@ export default function App({ sections }: { sections: AppSection[] }): JSX.Eleme
           <button
             type='button'
             className='cv-nav-item md:hidden'
-            aria-expanded={isMobileMenuOpen}
-            aria-controls='app-mobile-menu-items'
-            onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+            aria-expanded={isMenuOpen}
+            aria-controls='app-menu-items'
+            onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
           >
             <div className='flex items-center justify-between gap-3'>
               <div>{activeSection?.menu}</div>
               <span aria-hidden='true' className='text-sm'>
-                {isMobileMenuOpen ? '▲' : '▼'}
+                {isMenuOpen ? '▲' : '▼'}
               </span>
             </div>
           </button>
 
           <div
-            id='app-mobile-menu-items'
-            data-mobile-state={isMobileMenuOpen ? 'open' : 'closed'}
-            className={isMobileMenuOpen ? 'block md:block' : 'hidden md:block'}
+            id='app-menu-items'
+            data-menu-state={isMenuOpen ? 'open' : 'closed'}
+            className={isMenuOpen ? 'block md:block' : 'hidden md:block'}
           >
             {sections.map((section) => (
               <NavLink
                 key={section.id}
                 to={section.path}
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={() => setIsMenuOpen(false)}
                 className='cv-nav-item block'
               >
                 {section.menu}
