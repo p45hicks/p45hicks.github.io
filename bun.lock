@@ -41,13 +41,23 @@
       "name": "@p45hicks/site",
       "version": "1.0.0",
     },
-    "packages/test": {
-      "name": "@p45hicks/test-site",
-      "version": "1.0.0",
-    },
     "packages/undeploy": {
       "name": "@p45hicks/undeploy",
       "version": "1.0.0",
+    },
+    "test/cv": {
+      "name": "@p45hicks/test-cv",
+      "version": "1.0.0",
+      "devDependencies": {
+        "@p45hicks/cv": "workspace:*",
+      },
+    },
+    "test/site": {
+      "name": "@p45hicks/test-site",
+      "version": "1.0.0",
+      "devDependencies": {
+        "@p45hicks/site": "workspace:*",
+      },
     },
   },
   "packages": {
@@ -113,7 +123,9 @@
 
     "@p45hicks/site": ["@p45hicks/site@workspace:packages/site"],
 
-    "@p45hicks/test-site": ["@p45hicks/test-site@workspace:packages/test"],
+    "@p45hicks/test-cv": ["@p45hicks/test-cv@workspace:test/cv"],
+
+    "@p45hicks/test-site": ["@p45hicks/test-site@workspace:test/site"],
 
     "@p45hicks/undeploy": ["@p45hicks/undeploy@workspace:packages/undeploy"],
 

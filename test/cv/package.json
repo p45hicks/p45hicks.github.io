@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "lint": "eslint",
-    "lint:fix": "eslint --fix",
-    "test": "bun test --watchAll=false",
-    "test:watch": "bun test --watchAll"
+    "lint:fix": "eslint --fix"
+  },
+  "devDependencies": {
+    "@p45hicks/cv": "workspace:*"
   }
 }

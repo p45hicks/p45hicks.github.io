@@ -9,4 +9,11 @@ export default defineConfig({
 },
   eslint.configs.recommended,
   tseslint.configs.recommended,
+  {
+    // Tests import packages by name, so their `exports` fields apply.
+    files: ["test/**"],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: ["**/packages/**"] }],
+    },
+  },
 );
