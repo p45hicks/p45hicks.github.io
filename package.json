@@ -29,7 +29,9 @@
     "undeploy": "bun run --cwd packages/undeploy undeploy",
     "undeploy-dev": "bun run --cwd packages/undeploy dev",
     "preview": "bun run --cwd packages/site preview",
-    "lint": "bun --bun --filter='@p45hicks/*' run lint"
+    "lint": "eslint .",
+    "typecheck": "tsc -p .",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "type": "module",
   "packageManager": "bun@1.3.11",

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fast checks only. Don't add tests or the typecheck: TDD commits a failing test first.
+set -e
+bun install --frozen-lockfile
+bun run lint
