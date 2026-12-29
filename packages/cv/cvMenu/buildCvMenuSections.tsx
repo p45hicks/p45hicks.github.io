@@ -10,42 +10,19 @@ import { buildSkillsSection } from '../sections/skills';
 
 import type { CvMenuSection } from './types';
 
+/** The sections in the order they are shown. */
+const builders = [
+  buildProfileSection,
+  buildExperienceSection,
+  buildSkillsSection,
+  buildInterestsSection,
+  buildEducationSection,
+  buildReferencesSection,
+  buildAwardsSection
+];
+
 export function buildCvMenuSections(resume: ResumeSchema): CvMenuSection[] {
-  const sections: CvMenuSection[] = [];
-  const profileSection = buildProfileSection(resume);
-  if (profileSection) {
-    sections.push(profileSection);
-  }
-
-  const experienceSection = buildExperienceSection(resume);
-  if (experienceSection) {
-    sections.push(experienceSection);
-  }
-
-  const skillsSection = buildSkillsSection(resume);
-  if (skillsSection) {
-    sections.push(skillsSection);
-  }
-
-  const interestsSection = buildInterestsSection(resume);
-  if (interestsSection) {
-    sections.push(interestsSection);
-  }
-
-  const educationSection = buildEducationSection(resume);
-  if (educationSection) {
-    sections.push(educationSection);
-  }
-
-  const referencesSection = buildReferencesSection(resume);
-  if (referencesSection) {
-    sections.push(referencesSection);
-  }
-
-  const awardsSection = buildAwardsSection(resume);
-  if (awardsSection) {
-    sections.push(awardsSection);
-  }
-
-  return sections;
+  return builders
+    .map((build) => build(resume))
+    .filter((section) => section !== null);
 }
