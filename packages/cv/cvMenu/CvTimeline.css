@@ -1,0 +1,54 @@
+/*
+ * Layout and overrides for the react-chrono timelines.
+ * The colour variables come from the page that hosts the CV.
+ */
+@layer components {
+	.cv-timeline-wrap {
+		min-width: 0;
+	}
+
+	.cv-timeline {
+		position: relative;
+		width: 100%;
+		height: clamp(28rem, 70vh, 52rem);
+		max-width: 100%;
+		overflow: hidden;
+	}
+
+	.cv-timeline > * {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	@media (max-width: 767px) {
+		.cv-timeline {
+			height: 34rem;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.cv-timeline .cv-chrono-title,
+		.cv-timeline .timeline-item-title {
+			background-color: var(--cv-timeline-title-bg) !important;
+			border: 0 !important;
+			color: var(--cv-text) !important;
+		}
+
+		/* react-chrono gives the box around each card's date no stable class of its own. */
+		.cv-timeline .timeline-title-section > div,
+		.cv-timeline .timeline-item-title.active,
+		.cv-timeline .card-content-wrapper > div:has(> .cv-chrono-title) {
+			background-color: var(--cv-timeline-title-bg) !important;
+			border: 0 !important;
+			border-color: var(--cv-timeline-title-border) !important;
+			box-shadow: none !important;
+			color: var(--cv-text) !important;
+		}
+
+		.cv-timeline .card-content-wrapper > div:has(> .cv-chrono-title)::before,
+		.cv-timeline .timeline-item-title::before {
+			border: 0 !important;
+			box-shadow: none !important;
+		}
+	}
+}
