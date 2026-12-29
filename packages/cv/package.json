@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "type": "module",
   "exports": {
-    ".": "./CvMenu.tsx"
+    ".": "./CvMenu.tsx",
+    "./CareerEntry": "./CareerEntry.ts",
+    "./Experience": "./Experience.tsx"
   }
 }

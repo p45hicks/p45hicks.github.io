@@ -1,6 +1,7 @@
-import type { JSX } from 'react';
+import { useMemo, type JSX } from 'react';
 import { Chrono, type TimelineProps } from 'react-chrono';
 
+import type { CareerEntry } from '../CareerEntry';
 import { useIsWideScreen } from './useIsWideScreen';
 
 /**
@@ -53,10 +54,23 @@ const CV_CHRONO_BASE_PROPS: Omit<TimelineProps, 'items' | 'mode'> = {
   }
 };
 
-type CvTimelineItems = NonNullable<TimelineProps['items']>;
+type TimelineItem = NonNullable<TimelineProps['items']>[number];
 
-export function CvTimeline({ items }: { items: CvTimelineItems }): JSX.Element {
+function toTimelineItem(entry: CareerEntry): TimelineItem {
+  return {
+    title: entry.yearRange,
+    date: entry.startDate,
+    cardTitle: entry.heading,
+    cardSubtitle: entry.subheading,
+    timelineContent: entry.details === undefined ? undefined : <div>{entry.details}</div>,
+    hasNestedItems: entry.highlights.length > 0,
+    items: entry.highlights.map((highlight) => ({ cardDetailedText: highlight }))
+  };
+}
+
+export function CvTimeline({ entries }: { entries: CareerEntry[] }): JSX.Element {
   const isWideScreen = useIsWideScreen();
+  const items = useMemo(() => entries.map(toTimelineItem), [entries]);
 
   return (
     <div className='cv-timeline-wrap'>
