@@ -5,6 +5,7 @@
   "exports": {
     ".": "./CvMenu.tsx",
     "./CareerEntry": "./CareerEntry.ts",
-    "./Experience": "./Experience.tsx"
+    "./Experience": "./Experience.tsx",
+    "./sections/*": "./sections/*.tsx"
   }
 }
