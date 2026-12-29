@@ -1,10 +1,12 @@
-import {
+import type {
   ResumeAwardSchema,
   ResumeEducationSchema,
   ResumeProjectSchema, ResumeSchema, ResumeWorkSchema
 } from '.';
-import { TimelineItem } from 'react-chrono';
 
+import { CareerEntry } from './CareerEntry';
+
+/** Answers questions about the career described by a CV. */
 export class Experience {
   private resume: ResumeSchema;
 
@@ -12,115 +14,76 @@ export class Experience {
     this.resume = resume;
   }
 
-  public getWork(): TimelineItem[] {
-    return this.resume.work?.map((work) => this.getWorkDetails(work)) ?? [];
+  public getWork(): CareerEntry[] {
+    return this.resume.work?.map((work) => this.toWorkEntry(work)) ?? [];
   }
 
-  public getProjects(): TimelineItem[] {
-    return this.resume.projects?.map((project) => this.getProjectDetails(project)) ?? [];
+  /** Jobs and projects together, newest first. */
+  public getWorkAndProjects(): CareerEntry[] {
+    const projects = this.resume.projects?.map((project) => this.toProjectEntry(project)) ?? [];
+    return [...this.getWork(), ...projects].toSorted(CareerEntry.byStartDateDescending);
   }
 
-  public getEducation(): TimelineItem[] {
-    return this.resume.education?.map((education) => this.getEducationDetails(education)) ?? [];
+  public getEducation(): CareerEntry[] {
+    return this.resume.education?.map((education) => this.toEducationEntry(education)) ?? [];
   }
 
-  public getAwards(): TimelineItem[] {
-    return this.resume.awards?.map((award) => this.getAwardDetails(award)) ?? [];
+  /** Awards, newest first. */
+  public getAwards(): CareerEntry[] {
+    const awards = this.resume.awards?.map((award) => this.toAwardEntry(award)) ?? [];
+    return awards.toSorted(CareerEntry.byStartDateDescending);
   }
 
-  /**
-   * Parse a CV date. `YYYY`, `YYYY-MM` and `YYYY-MM-DD` mean that calendar day
-   * wherever the visitor is. The Date constructor alone would read them as UTC,
-   * which is the previous day west of Greenwich.
-   */
-  public static parseDate(dateString?: string): Date {
-    if (dateString === undefined) {
-      return new Date(NaN);
-    }
-    const isCalendarDate = /^\d{4}(-\d{2}){0,2}$/.test(dateString);
-    // A date with a time and no offset is read as local time.
-    return new Date(isCalendarDate ? `${dateString}${'-01-01'.slice(dateString.length - 4)}T00:00` : dateString);
+  /** Years from the first course to the latest end date, or to today if none has one. */
+  public yearsOfStudy(): number {
+    const education = this.getEducation();
+    const endTimes = education.map((entry) => entry.endDate.getTime()).filter((time) => !Number.isNaN(time));
+    const latestEnd = endTimes.length > 0 ? new Date(Math.max(...endTimes)) : undefined;
+    return CareerEntry.yearsSpanned(education, latestEnd);
   }
 
-  public static byDateDescending(a: TimelineItem, b: TimelineItem): number {
-    return new Date(b.date!).getTime() - new Date(a.date!).getTime();
+  private toWorkEntry(work: ResumeWorkSchema): CareerEntry {
+    const employer = work.name ?? 'UNSPECIFIED EMPLOYER';
+    return new CareerEntry({
+      startDate: work.startDate,
+      endDate: work.endDate,
+      heading: `${work.position ?? 'UNSPECIFIED'} at ${employer}`,
+      subheading: work.summary,
+      // Empty, not absent, so every job's card keeps the same spacing.
+      details: work.description
+        ? [employer, work.description, work.location].filter(Boolean).join(', ')
+        : '',
+      highlights: work.highlights
+    });
   }
 
-  private formatYear(dateString?: string): string {
-    if (dateString === undefined) {
-      return 'present';
-    }
-    const date = Experience.parseDate(dateString);
-    if (isNaN(date.getTime())) {
-      // Keep text such as "now" or "present", which resumes commonly use
-      // for current employment, as it was written.
-      return dateString;
-    }
-    return date.toLocaleDateString(undefined, { year: 'numeric' });
+  private toProjectEntry(project: ResumeProjectSchema): CareerEntry {
+    const kind = project.type ? project.type.charAt(0).toUpperCase() + project.type.slice(1) : 'Project';
+    return new CareerEntry({
+      startDate: project.startDate,
+      endDate: project.endDate,
+      heading: project.name ?? 'UNSPECIFIED PROJECT',
+      subheading: project.entity ? `${kind} with ${project.entity}` : kind,
+      details: project.description ?? '',
+      highlights: project.highlights
+    });
   }
 
-  public static duration(timelineItems: TimelineItem[], endDate: Date = new Date()): number {
-    const endYear = endDate.getFullYear();
-    const startYears = timelineItems.map((period) => period.date ? new Date(period.date).getFullYear() : endYear);
-    const earliestYear = startYears.reduce((earliestYear, currentYearToCheck) => (currentYearToCheck < earliestYear) ? currentYearToCheck : earliestYear, endYear);
-    const careerDuration = endYear - earliestYear;
-    return careerDuration;
+  private toEducationEntry(education: ResumeEducationSchema): CareerEntry {
+    return new CareerEntry({
+      startDate: education.startDate,
+      endDate: education.endDate,
+      heading: `${education.studyType ?? 'UNSPECIFIED'} of ${education.area ?? 'UNSPECIFIED AREA'} at ${education.institution ?? 'UNSPECIFIED INSTITUTION'}`,
+      highlights: education.courses
+    });
   }
 
-  private getWorkDetails(work: ResumeWorkSchema): TimelineItem {
-    return {
-      title: `${this.formatYear(work.startDate)} - ${this.formatYear(work.endDate)}`,
-      date: Experience.parseDate(work.startDate),
-      cardTitle: `${work.position ?? 'UNSPECIFIED'} at ${work.name ?? 'UNSPECIFIED EMPLOYER'}`,
-      cardSubtitle: work.summary,
-      timelineContent: (
-        <>
-          {work.description && <div>{work.name ?? 'UNSPECIFIED EMPLOYER'}{work.description && `, ${work.description}`}{work.location && `, ${work.location}`}</div>}
-        </>
-      ),
-      hasNestedItems: work.highlights && work.highlights.length > 0,
-      items: work.highlights?.map((highlight: string) => ({
-        cardDetailedText: highlight
-      })) ?? []
-    };
-  }
-
-  private getProjectDetails(project: ResumeProjectSchema): TimelineItem {
-    return {
-      title: `${this.formatYear(project.startDate)} - ${this.formatYear(project.endDate)}`,
-      date: Experience.parseDate(project.startDate),
-      cardTitle: `${project.name ?? 'UNSPECIFIED PROJECT'}`,
-      cardSubtitle: `${project.type ? (project.type.charAt(0).toUpperCase() + project.type.slice(1)) : 'Project'}${project.entity ? ' with ' + project.entity : ''}`,
-      timelineContent: (
-        <>
-          <div>{project.description && project.description}</div>
-        </>
-      ),
-      hasNestedItems: project.highlights && project.highlights.length > 0,
-      items: project.highlights?.map((highlight: string) => ({
-        cardDetailedText: highlight
-      })) ?? []
-    };
-  }
-
-  private getEducationDetails(education: ResumeEducationSchema): TimelineItem {
-    return {
-      title: `${this.formatYear(education.startDate)} - ${this.formatYear(education.endDate)}`,
-      date: Experience.parseDate(education.startDate),
-      cardTitle: `${education.studyType ?? 'UNSPECIFIED'} of ${education.area ?? 'UNSPECIFIED AREA'} at ${education.institution ?? 'UNSPECIFIED INSTITUTION'}`,
-      items: education.courses?.map((course: string) => ({
-        cardDetailedText: course
-      })) ?? []
-    };
-  }
-
-  private getAwardDetails(award: ResumeAwardSchema): TimelineItem {
-    return {
-      title: `${this.formatYear(award.date)}`,
-      date: Experience.parseDate(award.date),
-      cardTitle: `${award.title ?? 'UNSPECIFIED TITLE'} at ${award.awarder ?? 'UNSPECIFIED AWARDER'}`,
-      cardSubtitle: award.summary,
-      items: []
-    };
+  private toAwardEntry(award: ResumeAwardSchema): CareerEntry {
+    return new CareerEntry({
+      startDate: award.date,
+      isSingleDate: true,
+      heading: `${award.title ?? 'UNSPECIFIED TITLE'} at ${award.awarder ?? 'UNSPECIFIED AWARDER'}`,
+      subheading: award.summary
+    });
   }
 }
