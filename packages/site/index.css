@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "react-chrono/dist/style.css";
 @source "..";
 
 :root {
@@ -65,57 +64,6 @@
 		background-color: var(--cv-surface);
 		border-color: var(--cv-border);
 		color: var(--cv-text);
-	}
-
-	.cv-timeline-wrap {
-		@apply min-w-0;
-	}
-
-	.cv-timeline {
-		position: relative;
-		width: 100%;
-		height: clamp(28rem, 70vh, 52rem);
-		max-width: 100%;
-		overflow: hidden;
-	}
-
-	.cv-timeline > * {
-		width: 100%;
-		max-width: 100%;
-	}
-
-	@media (max-width: 767px) {
-		.cv-timeline {
-			height: 34rem;
-		}
-	}
-
-	@media (min-width: 768px) {
-		.cv-timeline .cv-chrono-title,
-		.cv-timeline .timeline-item-title,
-		.cv-timeline [class*='_1m05k8t1'] {
-			background-color: var(--cv-timeline-title-bg) !important;
-			border: 0 !important;
-			color: var(--cv-text) !important;
-		}
-
-		.cv-timeline .timeline-title-section > div,
-		.cv-timeline .timeline-item-title.active,
-		.cv-timeline .mb2y38k,
-		.cv-timeline [class*='_1m05k8t2'] {
-			background-color: var(--cv-timeline-title-bg) !important;
-			border: 0 !important;
-			border-color: var(--cv-timeline-title-border) !important;
-			box-shadow: none !important;
-			color: var(--cv-text) !important;
-		}
-
-		.cv-timeline .mb2y38k::before,
-		.cv-timeline .timeline-item-title::before,
-		.cv-timeline [class*='_1m05k8t2']::before {
-			border: 0 !important;
-			box-shadow: none !important;
-		}
 	}
 
 	.cv-nav-item {

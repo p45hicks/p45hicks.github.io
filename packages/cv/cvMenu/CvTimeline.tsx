@@ -4,6 +4,9 @@ import { Chrono, type TimelineProps } from 'react-chrono';
 import type { CareerEntry } from '../CareerEntry';
 import { useIsWideScreen } from './useIsWideScreen';
 
+import 'react-chrono/dist/style.css';
+import './CvTimeline.css';
+
 /**
  * Shared CV timeline renderer.
  *
