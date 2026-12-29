@@ -2,7 +2,7 @@ import type {
   ResumeAwardSchema,
   ResumeEducationSchema,
   ResumeProjectSchema, ResumeSchema, ResumeWorkSchema
-} from '.';
+} from './resume';
 
 import { CareerEntry } from './CareerEntry';
 

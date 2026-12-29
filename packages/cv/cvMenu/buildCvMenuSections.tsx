@@ -1,4 +1,4 @@
-import type { ResumeSchema } from '..';
+import type { ResumeSchema } from '../resume';
 
 import { buildAwardsSection } from '../sections/awards';
 import { buildEducationSection } from '../sections/education';

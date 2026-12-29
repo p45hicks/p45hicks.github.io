@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
 
-import type { ResumeSchema } from '@kurone-kito/jsonresume-types';
+import type { ResumeSchema } from '@p45hicks/cv';
 import { createCvSections } from '@p45hicks/cv';
 import App from './App';
 import { createAboutModuleSection } from './aboutModule';

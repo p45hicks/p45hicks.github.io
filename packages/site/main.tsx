@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import type { ResumeSchema } from '@kurone-kito/jsonresume-types'
+import type { ResumeSchema } from '@p45hicks/cv'
 import './index.css'
 import AppModules from './AppModules.tsx'
 import resumeJson from './resume.json'
