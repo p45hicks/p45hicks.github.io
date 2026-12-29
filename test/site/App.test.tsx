@@ -4,49 +4,59 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 import App, { type AppSection } from '@p45hicks/site/App';
-import { createAboutModuleSection } from '@p45hicks/site/aboutModule';
 
-const aboutSections: AppSection[] = [createAboutModuleSection('Test User')];
+const makeSection = (id: string, title: string): AppSection => ({
+  id,
+  path: `/${id}`,
+  title,
+  menu: <span>{title} menu</span>,
+  content: <p>{title} content</p>
+});
+
+const first = makeSection('first', 'First');
+const second = makeSection('second', 'Second');
+const sections = [first, second];
 
 describe('App', () => {
-  it('renders the about section when routed to /about', () => {
+  it('renders the section matching the route', () => {
     render(
-      <MemoryRouter initialEntries={['/about']}>
-        <App sections={aboutSections} />
+      <MemoryRouter initialEntries={[second.path]}>
+        <App sections={sections} />
       </MemoryRouter>
     )
 
     expect(screen.getByRole('navigation', { name: /app sections/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /about/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /About/i })).toBeInTheDocument();
-    expect(screen.getByText(/This app uses a shared route-driven menu/i)).toBeInTheDocument();
-    expect(screen.getByText(/CV content belongs to Test User\./i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: `${second.title} menu` })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: second.title })).toBeInTheDocument();
+    expect(screen.getByText(`${second.title} content`)).toBeInTheDocument();
   })
 
-  it('redirects unknown routes to the about default route', () => {
+  it('redirects unknown routes to the first section', () => {
     render(
       <MemoryRouter initialEntries={['/does-not-exist']}>
-        <App sections={aboutSections} />
+        <App sections={sections} />
       </MemoryRouter>
     )
 
-    expect(screen.getByRole('heading', { name: /About/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: first.title })).toBeInTheDocument();
+    expect(screen.getByText(`${first.title} content`)).toBeInTheDocument();
   })
 
-  it('redirects root route to the about default route', () => {
+  it('redirects the root route to the first section', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <App sections={aboutSections} />
+        <App sections={sections} />
       </MemoryRouter>
     )
 
-    expect(screen.getByRole('heading', { name: /About/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: first.title })).toBeInTheDocument();
+    expect(screen.getByText(`${first.title} content`)).toBeInTheDocument();
   })
 
   it('starts with mobile menu collapsed', () => {
     render(
-      <MemoryRouter initialEntries={['/about']}>
-        <App sections={aboutSections} />
+      <MemoryRouter initialEntries={[first.path]}>
+        <App sections={sections} />
       </MemoryRouter>
     )
 
@@ -60,8 +70,8 @@ describe('App', () => {
 
   it('opens and then closes mobile menu via trigger and selection', () => {
     render(
-      <MemoryRouter initialEntries={['/about']}>
-        <App sections={aboutSections} />
+      <MemoryRouter initialEntries={[first.path]}>
+        <App sections={sections} />
       </MemoryRouter>
     )
 
@@ -72,8 +82,8 @@ describe('App', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
     expect(items).toHaveAttribute('data-mobile-state', 'open');
 
-    const aboutLink = screen.getByRole('link', { name: /about/i });
-    fireEvent.click(aboutLink);
+    const secondLink = screen.getByRole('link', { name: `${second.title} menu` });
+    fireEvent.click(secondLink);
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     expect(items).toHaveAttribute('data-mobile-state', 'closed');
   })
