@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./CvMenu.tsx",
-    "./CareerEntry": "./CareerEntry.ts"
+    "./CareerEntry": "./CareerEntry.ts",
+    "./Experience": "./Experience.tsx"
   }
 }
