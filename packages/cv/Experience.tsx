@@ -28,10 +28,6 @@ export class Experience {
     return this.resume.awards?.map((award) => this.getAwardDetails(award)) ?? [];
   }
 
-  public getVolunteering(): TimelineItem[] {
-    return this.resume.volunteer?.map((volunteer) => this.getVolunteeringDetails(volunteer)) ?? [];
-  }
-
   /**
    * Parse a CV date. `YYYY`, `YYYY-MM` and `YYYY-MM-DD` mean that calendar day
    * wherever the visitor is. The Date constructor alone would read them as UTC,
@@ -125,19 +121,6 @@ export class Experience {
       cardTitle: `${award.title ?? 'UNSPECIFIED TITLE'} at ${award.awarder ?? 'UNSPECIFIED AWARDER'}`,
       cardSubtitle: award.summary,
       items: []
-    };
-  }
-
-  private getVolunteeringDetails(volunteer: ResumeWorkSchema): TimelineItem {
-    return {
-      title: `${this.formatYear(volunteer.startDate)} - ${this.formatYear(volunteer.endDate)}`,
-      date: Experience.parseDate(volunteer.startDate),
-      cardTitle: `${volunteer.position ?? 'UNSPECIFIED'} at ${volunteer.organization ?? 'UNSPECIFIED ORGANIZATION'}`,
-      cardSubtitle: volunteer.summary,
-      hasNestedItems: volunteer.highlights && volunteer.highlights.length > 0,
-      items: volunteer.highlights?.map((highlight: string) => ({
-        cardDetailedText: highlight
-      })) ?? []
     };
   }
 }
