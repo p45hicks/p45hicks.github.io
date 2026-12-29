@@ -45,11 +45,14 @@ describe('CareerEntry', () => {
   it('holds the dates and text it is given', () => {
     const fields = { heading, subheading: 'Shine', details: 'A widget maker', highlights: ['Record batch'] };
 
-    const entry = new CareerEntry({ ...fields, startDate: '2012-03-01', endDate: '2014-01-01' });
+    const startDate = '2012-03-01';
+    const endDate = '2014-01-01';
+
+    const entry = new CareerEntry({ ...fields, startDate, endDate });
 
     expect(entry).toMatchObject(fields);
-    expect(entry.startDate).toEqual(parseDate('2012-03-01'));
-    expect(entry.endDate).toEqual(parseDate('2014-01-01'));
+    expect(entry.startDate).toEqual(parseDate(startDate));
+    expect(entry.endDate).toEqual(parseDate(endDate));
   });
 
   it('has no highlights when given none', () => {
