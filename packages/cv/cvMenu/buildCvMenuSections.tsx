@@ -1,13 +1,13 @@
 import type {
-  ResumeInterestSchema,
   ResumeProfileSchema,
-  ResumeReferenceSchema,
-  ResumeSchema,
-  ResumeSkillSchema
+  ResumeSchema
 } from '..';
 
 import { CareerEntry } from '../CareerEntry';
 import { Experience } from '../Experience';
+import { buildInterestsSection } from '../sections/interests';
+import { buildReferencesSection } from '../sections/references';
+import { buildSkillsSection } from '../sections/skills';
 
 import { CvSectionMenuSummary } from './CvSectionMenuSummary';
 import { CvTimeline } from './CvTimeline';
@@ -112,60 +112,6 @@ function buildExperienceSection(experience: Experience): CvMenuSection | null {
   };
 }
 
-function buildSkillsSection(resume: ResumeSchema): CvMenuSection | null {
-  if (resume.skills && resume.skills.length > 0) {
-    return {
-      id: 'skills',
-      title: 'Skills',
-      menu: (
-        <CvSectionMenuSummary
-          label='Skills'
-          meta={`${resume.skills.length} skill groups`}
-        />
-      ),
-      content: (
-        <div className='cv-stack'>
-          {resume.skills.map((skill: ResumeSkillSchema, index: number) => (
-            <div key={`${skill.name}-${index}`}>
-              <p>{skill.level} {skill.name}</p>
-              <p><em>{skill.keywords?.join(', ')}</em></p>
-            </div>
-          ))}
-        </div>
-      )
-    };
-  }
-
-  return null;
-}
-
-function buildInterestsSection(resume: ResumeSchema): CvMenuSection | null {
-  if (resume.interests && resume.interests.length > 0) {
-    return {
-      id: 'interests',
-      title: 'Interests',
-      menu: (
-        <CvSectionMenuSummary
-          label='Interests'
-          meta={`${resume.interests.length} areas`}
-        />
-      ),
-      content: (
-        <div className='cv-stack'>
-          {resume.interests.map((interest: ResumeInterestSchema, index: number) => (
-            <div key={`${interest.name}-${index}`}>
-              <p>{interest.name}</p>
-              <p><em>{interest.keywords?.join(', ')}</em></p>
-            </div>
-          ))}
-        </div>
-      )
-    };
-  }
-
-  return null;
-}
-
 function buildEducationSection(experience: Experience): CvMenuSection | null {
   const education = experience.getEducation();
   if (education.length > 0) {
@@ -179,33 +125,6 @@ function buildEducationSection(experience: Experience): CvMenuSection | null {
         />
       ),
       content: <CvTimeline entries={education} />
-    };
-  }
-
-  return null;
-}
-
-function buildReferencesSection(resume: ResumeSchema): CvMenuSection | null {
-  if (resume.references && resume.references.length > 0) {
-    return {
-      id: 'references',
-      title: 'References',
-      menu: (
-        <CvSectionMenuSummary
-          label='References'
-          meta={`${resume.references.length} recommendations`}
-        />
-      ),
-      content: (
-        <div className='cv-stack-loose'>
-          {resume.references.map((ref: ResumeReferenceSchema, index: number) => (
-            <div key={`${ref.name}-${index}`}>
-              <p>{ref.reference}</p>
-              <p>- <em>{ref.name}</em></p>
-            </div>
-          ))}
-        </div>
-      )
     };
   }
 
