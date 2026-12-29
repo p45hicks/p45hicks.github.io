@@ -1,7 +1,7 @@
-import { useMemo, type JSX } from 'react';
+import type { JSX } from 'react';
 
 import type { ResumeSchema } from '@kurone-kito/jsonresume-types';
-import { useCvMenuContributions } from '@p45hicks/cv';
+import { createCvSections } from '@p45hicks/cv';
 import App from './App';
 import { createAboutModuleSection } from './aboutModule';
 
@@ -18,16 +18,10 @@ import { createAboutModuleSection } from './aboutModule';
  * Add new app modules here by appending additional section contributions.
  */
 export default function AppModules({ cv }: { cv: ResumeSchema }): JSX.Element {
-  const cvSections = useCvMenuContributions(cv);
-  const aboutSection = createAboutModuleSection(cv.basics?.name);
-
-  const appSections = useMemo(
-    () => [
-      ...cvSections,
-      aboutSection
-    ],
-    [aboutSection, cvSections]
-  );
+  const appSections = [
+    ...createCvSections(cv),
+    createAboutModuleSection(cv.basics?.name)
+  ];
 
   return <App sections={appSections} />;
 }

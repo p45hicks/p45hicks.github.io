@@ -12,13 +12,13 @@ import { CvSectionMenuSummary } from './CvSectionMenuSummary';
 import { CvTimeline } from './CvTimeline';
 import type { CvMenuSection } from './types';
 
-export function buildCvMenuSections(resume: ResumeSchema, isDesktopTimeline: boolean): CvMenuSection[] {
+export function buildCvMenuSections(resume: ResumeSchema): CvMenuSection[] {
   const experience = new Experience(resume);
   const awards = experience.getAwards().toSorted(Experience.byDateDescending);
 
   const sections: CvMenuSection[] = [];
   sections.push(buildProfileSection(resume));
-  const experienceSection = buildExperienceSection(experience.getWork(), experience.getProjects(), isDesktopTimeline);
+  const experienceSection = buildExperienceSection(experience.getWork(), experience.getProjects());
   if (experienceSection) {
     sections.push(experienceSection);
   }
@@ -33,7 +33,7 @@ export function buildCvMenuSections(resume: ResumeSchema, isDesktopTimeline: boo
     sections.push(interestsSection);
   }
 
-  const educationSection = buildEducationSection(resume, experience.getEducation(), isDesktopTimeline);
+  const educationSection = buildEducationSection(resume, experience.getEducation());
   if (educationSection) {
     sections.push(educationSection);
   }
@@ -43,7 +43,7 @@ export function buildCvMenuSections(resume: ResumeSchema, isDesktopTimeline: boo
     sections.push(referencesSection);
   }
 
-  const awardsSection = buildAwardsSection(resume, awards, isDesktopTimeline);
+  const awardsSection = buildAwardsSection(resume, awards);
   if (awardsSection) {
     sections.push(awardsSection);
   }
@@ -95,8 +95,7 @@ function buildProfileSection(resume: ResumeSchema): CvMenuSection {
 
 function buildExperienceSection(
   work: ReturnType<Experience['getWork']>,
-  projects: ReturnType<Experience['getProjects']>,
-  isDesktopTimeline: boolean
+  projects: ReturnType<Experience['getProjects']>
 ): CvMenuSection | null {
   const workExperience = [...work, ...projects].toSorted(Experience.byDateDescending);
   if (workExperience.length === 0) {
@@ -112,7 +111,7 @@ function buildExperienceSection(
         meta={`${work.length} positions over ${Experience.duration(workExperience)} years`}
       />
     ),
-    content: <CvTimeline items={workExperience} isDesktopTimeline={isDesktopTimeline} />
+    content: <CvTimeline items={workExperience} />
   };
 }
 
@@ -172,8 +171,7 @@ function buildInterestsSection(resume: ResumeSchema): CvMenuSection | null {
 
 function buildEducationSection(
   resume: ResumeSchema,
-  education: ReturnType<Experience['getEducation']>,
-  isDesktopTimeline: boolean
+  education: ReturnType<Experience['getEducation']>
 ): CvMenuSection | null {
   if (education.length > 0) {
     // Hideous map/reduce to handle JSON Resume schema's optional endDate field,
@@ -203,7 +201,7 @@ function buildEducationSection(
           meta={`${education.length} course${education.length !== 1 ? 's' : ''} over ${educationYears} years`}
         />
       ),
-      content: <CvTimeline items={education} isDesktopTimeline={isDesktopTimeline} />
+      content: <CvTimeline items={education} />
     };
   }
 
@@ -239,8 +237,7 @@ function buildReferencesSection(resume: ResumeSchema): CvMenuSection | null {
 
 function buildAwardsSection(
   resume: ResumeSchema,
-  awards: ReturnType<Experience['getAwards']>,
-  isDesktopTimeline: boolean
+  awards: ReturnType<Experience['getAwards']>
 ): CvMenuSection | null {
   if (resume.awards && resume.awards.length > 0) {
     return {
@@ -252,7 +249,7 @@ function buildAwardsSection(
           meta={`${resume.awards.length} awards`}
         />
       ),
-      content: <CvTimeline items={awards} isDesktopTimeline={isDesktopTimeline} />
+      content: <CvTimeline items={awards} />
     };
   }
 
