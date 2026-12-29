@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'bun:test';
+import { afterEach, beforeEach, describe, it, expect, setSystemTime } from 'bun:test';
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
@@ -19,27 +19,32 @@ const cv: ResumeSchema = {
  * Test harness that renders CV module section routes from the hook output.
  * This validates the CV module independently of site-level App composition.
  */
-function CvModuleRoutes(): JSX.Element {
-  const sections = useCvMenuContributions(cv);
+function CvModuleRoutes({ resume = cv }: { resume?: ResumeSchema }): JSX.Element {
+  const sections = useCvMenuContributions(resume);
   const defaultPath = sections[0]?.path ?? '/profile';
 
   return (
-    <Routes>
-      {sections.map((section) => (
-        <Route
-          key={section.id}
-          path={section.path}
-          element={(
-            <section className='cv-stack'>
-              <h2 className='text-2xl font-bold'>{section.title}</h2>
-              {section.content}
-            </section>
-          )}
-        />
-      ))}
-      <Route path='/' element={<Navigate to={defaultPath} replace />} />
-      <Route path='*' element={<Navigate to={defaultPath} replace />} />
-    </Routes>
+    <>
+      <nav>
+        {sections.map((section) => <div key={section.id}>{section.menu}</div>)}
+      </nav>
+      <Routes>
+        {sections.map((section) => (
+          <Route
+            key={section.id}
+            path={section.path}
+            element={(
+              <section className='cv-stack'>
+                <h2 className='text-2xl font-bold'>{section.title}</h2>
+                {section.content}
+              </section>
+            )}
+          />
+        ))}
+        <Route path='/' element={<Navigate to={defaultPath} replace />} />
+        <Route path='*' element={<Navigate to={defaultPath} replace />} />
+      </Routes>
+    </>
   );
 }
 
@@ -74,5 +79,52 @@ describe('CV module contributions', () => {
     );
 
     expect(screen.getByRole('heading', { name: /Profile/i })).toBeInTheDocument();
+  });
+});
+
+function renderCvAt(path: string, resume: ResumeSchema) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <CvModuleRoutes resume={resume} />
+    </MemoryRouter>
+  );
+}
+
+describe('CV with no work or projects', () => {
+  it('has no Experience section', () => {
+    renderCvAt('/experience', { basics: cv.basics });
+
+    expect(screen.getByRole('heading', { name: 'Profile' })).toBeInTheDocument();
+    expect(screen.queryByText('Experience')).not.toBeInTheDocument();
+  });
+});
+
+describe('CV dates, viewed west of UTC', () => {
+  const originalTimeZone = process.env.TZ;
+  const newYearsDayJob: ResumeSchema = {
+    work: [{ name: 'Example Widgets', position, startDate: '2013-01-01', endDate: '2014-01-01' }]
+  };
+
+  beforeEach(() => {
+    process.env.TZ = 'America/New_York';
+    setSystemTime(new Date('2020-06-15T12:00:00Z'));
+  });
+
+  afterEach(() => {
+    // bun test runs in UTC when TZ is unset
+    process.env.TZ = originalTimeZone ?? 'UTC';
+    setSystemTime();
+  });
+
+  it('shows the start date as written in the CV', () => {
+    renderCvAt('/experience', newYearsDayJob);
+
+    expect(screen.getByText('Jan 01, 2013')).toBeInTheDocument();
+  });
+
+  it('counts the years of experience from the year as written', () => {
+    renderCvAt('/experience', newYearsDayJob);
+
+    expect(screen.getByText('1 positions over 7 years')).toBeInTheDocument();
   });
 });
