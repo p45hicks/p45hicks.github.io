@@ -53,7 +53,7 @@ describe('App', () => {
     expect(screen.getByText(`${first.title} content`)).toBeInTheDocument();
   })
 
-  it('starts with mobile menu collapsed', () => {
+  it('starts with the menu collapsed', () => {
     render(
       <MemoryRouter initialEntries={[first.path]}>
         <App sections={sections} />
@@ -61,14 +61,14 @@ describe('App', () => {
     )
 
     const trigger = screen.getByRole('button', { expanded: false });
-    const items = screen.getByRole('navigation', { name: /app sections/i }).querySelector('#app-mobile-menu-items');
+    const items = screen.getByRole('navigation', { name: /app sections/i }).querySelector('#app-menu-items');
 
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     expect(items).not.toBeNull();
-    expect(items as HTMLElement).toHaveAttribute('data-mobile-state', 'closed');
+    expect(items as HTMLElement).toHaveAttribute('data-menu-state', 'closed');
   })
 
-  it('opens and then closes mobile menu via trigger and selection', () => {
+  it('opens and then closes the menu via trigger and selection', () => {
     render(
       <MemoryRouter initialEntries={[first.path]}>
         <App sections={sections} />
@@ -76,15 +76,15 @@ describe('App', () => {
     )
 
     const trigger = screen.getByRole('button', { expanded: false });
-    const items = screen.getByRole('navigation', { name: /app sections/i }).querySelector('#app-mobile-menu-items') as HTMLElement;
+    const items = screen.getByRole('navigation', { name: /app sections/i }).querySelector('#app-menu-items') as HTMLElement;
 
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(items).toHaveAttribute('data-mobile-state', 'open');
+    expect(items).toHaveAttribute('data-menu-state', 'open');
 
     const secondLink = screen.getByRole('link', { name: `${second.title} menu` });
     fireEvent.click(secondLink);
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    expect(items).toHaveAttribute('data-mobile-state', 'closed');
+    expect(items).toHaveAttribute('data-menu-state', 'closed');
   })
 })
