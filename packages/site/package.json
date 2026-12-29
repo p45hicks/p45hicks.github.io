@@ -2,6 +2,10 @@
   "name": "@p45hicks/site",
   "version": "1.0.0",
   "type": "module",
+  "exports": {
+    ".": "./AppModules.tsx",
+    "./App": "./App.tsx"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

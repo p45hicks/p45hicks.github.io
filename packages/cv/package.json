@@ -2,6 +2,9 @@
   "name": "@p45hicks/cv",
   "version": "1.0.0",
   "type": "module",
+  "exports": {
+    ".": "./CvMenu.tsx"
+  },
   "scripts": {
     "lint": "eslint",
     "lint:fix": "eslint --fix"
