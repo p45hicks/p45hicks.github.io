@@ -6,15 +6,11 @@
       "name": "p45hicks.github.io",
       "dependencies": {
         "@tailwindcss/vite": "^4.2.2",
-        "react-chrono": "^3.3.3",
-        "react-router-dom": "^7.18.2",
-        "tailwindcss": "^4.2.2",
       },
       "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@happy-dom/global-registrator": "^20.8.9",
         "@jsonresume/schema": "^1.2.1",
-        "@kurone-kito/jsonresume-types": "^0.4.0",
         "@testing-library/dom": "^10.4.1",
         "@testing-library/jest-dom": "^6.9.1",
         "@testing-library/react": "^16.3.2",
@@ -35,27 +31,56 @@
     "packages/cv": {
       "name": "@p45hicks/cv",
       "version": "1.0.0",
+      "dependencies": {
+        "@kurone-kito/jsonresume-types": "^0.4.0",
+        "react": "^19.2.5",
+        "react-chrono": "^3.3.3",
+        "react-dom": "^19.2.5",
+      },
     },
     "packages/site": {
       "name": "@p45hicks/site",
       "version": "1.0.0",
+      "dependencies": {
+        "@p45hicks/cv": "workspace:*",
+        "react": "^19.2.5",
+        "react-dom": "^19.2.5",
+        "react-router-dom": "^7.18.2",
+        "tailwindcss": "^4.2.2",
+      },
     },
     "packages/undeploy": {
       "name": "@p45hicks/undeploy",
       "version": "1.0.0",
+      "dependencies": {
+        "react": "^19.2.5",
+        "react-dom": "^19.2.5",
+        "tailwindcss": "^4.2.2",
+      },
     },
     "test/cv": {
       "name": "@p45hicks/test-cv",
       "version": "1.0.0",
       "devDependencies": {
         "@p45hicks/cv": "workspace:*",
+        "@testing-library/jest-dom": "^6.9.1",
+        "@testing-library/react": "^16.3.2",
+        "react": "^19.2.5",
+        "react-dom": "^19.2.5",
+        "react-router-dom": "^7.18.2",
       },
     },
     "test/site": {
       "name": "@p45hicks/test-site",
       "version": "1.0.0",
       "devDependencies": {
+        "@p45hicks/cv": "workspace:*",
         "@p45hicks/site": "workspace:*",
+        "@testing-library/jest-dom": "^6.9.1",
+        "@testing-library/react": "^16.3.2",
+        "react": "^19.2.5",
+        "react-dom": "^19.2.5",
+        "react-router-dom": "^7.18.2",
       },
     },
   },
