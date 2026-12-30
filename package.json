@@ -30,6 +30,7 @@
     "preview": "bun run --cwd packages/site preview",
     "lint": "eslint .",
     "typecheck": "tsc -p .",
+    "validate:resume": "bun packages/site/validate-resume.js",
     "prepare": "git config core.hooksPath .githooks"
   },
   "type": "module",

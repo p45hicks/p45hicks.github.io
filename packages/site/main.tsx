@@ -8,7 +8,7 @@ import resumeJson from './resume.json'
 
 // App bootstrap: mount the router and the module-composition root component.
 
-const cv: ResumeSchema = resumeJson as ResumeSchema
+const cv: ResumeSchema = resumeJson
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

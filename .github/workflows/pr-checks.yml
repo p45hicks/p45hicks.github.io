@@ -19,6 +19,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Validate résumé
+        run: bun --bun run validate:resume
+
       - name: ESLint
         run: bun --bun run lint
 
