@@ -62,7 +62,6 @@ type TimelineItem = NonNullable<TimelineProps['items']>[number];
 function toTimelineItem(entry: CareerEntry): TimelineItem {
   return {
     title: entry.yearRange,
-    date: entry.startDate,
     cardTitle: entry.heading,
     cardSubtitle: entry.subheading,
     timelineContent: entry.details === undefined ? undefined : <div>{entry.details}</div>,

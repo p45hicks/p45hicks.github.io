@@ -116,10 +116,10 @@ describe('CV dates, viewed west of UTC', () => {
     setSystemTime();
   });
 
-  it('shows the start date as written in the CV', () => {
+  it('shows the years as written in the CV', () => {
     renderCvAt('/experience', newYearsDayJob);
 
-    expect(screen.getByText('Jan 01, 2013')).toBeInTheDocument();
+    expect(screen.getByText('2013 - 2014')).toBeInTheDocument();
   });
 
   it('counts the years of experience from the year as written', () => {

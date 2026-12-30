@@ -8,7 +8,7 @@ import { createCvSections } from '@p45hicks/cv';
 const cv: ResumeSchema = {
   work: [
     { name: 'Example Widgets', startDate: '2015-06-15' },
-    { name: 'Sample Gadgets', startDate: '2012-03-01' }
+    { name: 'Sample Gadgets', startDate: '2012-03-01', endDate: '2014-06-15' }
   ]
 };
 
@@ -66,6 +66,18 @@ describe('CV timeline layout', () => {
     render(<ExperienceTimeline />);
 
     await waitFor(() => expect(shownLayout()).toContain('vertical'));
+  });
+
+  it.each([
+    ['wide', 1200],
+    ['narrow', 400]
+  ])('labels each entry with its years on a %s screen', async (_name, width) => {
+    useScreen(width);
+
+    render(<ExperienceTimeline />);
+
+    await waitFor(() => expect(document.body).toHaveTextContent('2012 - 2014'));
+    expect(document.body).toHaveTextContent('2015 - present');
   });
 
   it('changes layout when the screen is resized', async () => {
