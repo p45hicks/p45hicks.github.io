@@ -18,11 +18,11 @@ const newer = new CareerEntry({ startDate: '2015-06-15', heading: 'Gadget Sorter
 const shownText = () => document.body.textContent ?? '';
 
 describe('CvTimeline', () => {
-  it('shows an entry\'s start date and everything written about it', () => {
+  it('shows an entry\'s years and everything written about it', () => {
     render(<CvTimeline entries={[older]} />);
 
     const { heading, subheading, details, highlights } = older;
-    for (const text of ['Mar 01, 2012', heading, subheading!, details!, ...highlights]) {
+    for (const text of ['2012 - 2014', heading, subheading!, details!, ...highlights]) {
       expect(shownText()).toContain(text);
     }
   });
