@@ -6,6 +6,10 @@
     ".": "./CvMenu.tsx",
     "./CareerEntry": "./CareerEntry.ts",
     "./Experience": "./Experience.tsx",
+    "./cvMenu/useIsWideScreen": "./cvMenu/useIsWideScreen.ts",
+    "./cvMenu/CvTimeline": "./cvMenu/CvTimeline.tsx",
+    "./cvMenu/CvSectionMenuSummary": "./cvMenu/CvSectionMenuSummary.tsx",
+    "./cvMenu/buildCvMenuSections": "./cvMenu/buildCvMenuSections.tsx",
     "./sections/*": "./sections/*.tsx"
   },
   "dependencies": {
