@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@kurone-kito/jsonresume-types": "^0.4.0",
-    "react": "^19.2.5",
+    "react": "^19.3.1",
     "react-chrono": "^3.3.3",
-    "react-dom": "^19.2.5"
+    "react-dom": "^19.3.1"
   }
 }
