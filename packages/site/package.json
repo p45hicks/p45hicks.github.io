@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     ".": "./AppModules.tsx",
-    "./App": "./App.tsx"
+    "./App": "./App.tsx",
+    "./aboutModule": "./aboutModule.tsx"
   },
   "scripts": {
     "dev": "vite",
