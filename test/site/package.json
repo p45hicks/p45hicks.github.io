@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "type": "module",
   "devDependencies": {
-    "@p45hicks/site": "workspace:*"
+    "@p45hicks/cv": "workspace:*",
+    "@p45hicks/site": "workspace:*",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.18.2"
   }
 }

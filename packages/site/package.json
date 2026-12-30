@@ -10,5 +10,12 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview"
+  },
+  "dependencies": {
+    "@p45hicks/cv": "workspace:*",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.18.2",
+    "tailwindcss": "^4.2.2"
   }
 }
