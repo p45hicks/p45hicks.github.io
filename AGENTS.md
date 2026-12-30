@@ -16,6 +16,7 @@
 - Typecheck: `bun run typecheck`
 - Build: `bun run build`
 - Lint: `bun run lint`
+- Validate `packages/site/resume.json` against the JSON Resume schema: `bun run validate:resume`. CI runs it on PRs and before publishing. The schema rejects words such as "present" as dates: omit `endDate` for a current job
 - Run tests: `bun test`
 - Find untested behaviour: `bun test --coverage`
 - Run tests matching a name: `bun test --test-name-pattern "pattern"`

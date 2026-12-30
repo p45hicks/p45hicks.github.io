@@ -17,5 +17,8 @@
     "react-dom": "^19.2.5",
     "react-router-dom": "^7.18.2",
     "tailwindcss": "^4.2.2"
+  },
+  "devDependencies": {
+    "@jsonresume/schema": "^1.2.1"
   }
 }
