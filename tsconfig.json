@@ -24,7 +24,6 @@
     "types": [
       "bun",
       "@testing-library/jest-dom",
-      "bun-types",
       "vite/client"
     ],
     // "moduleDetection": "force",
