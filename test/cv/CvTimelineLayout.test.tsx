@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect } from 'bun:test';
 import '@testing-library/jest-dom';
 import { act, render, waitFor } from '@testing-library/react';
 
-import type { ResumeSchema } from '@kurone-kito/jsonresume-types';
+import type { ResumeSchema } from '@p45hicks/cv';
 import { createCvSections } from '@p45hicks/cv';
 
 const cv: ResumeSchema = {

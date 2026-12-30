@@ -1,4 +1,4 @@
-import type { ResumeInterestSchema, ResumeSchema } from '..';
+import type { ResumeInterestSchema, ResumeSchema } from '../resume';
 
 import { CvSectionMenuSummary } from '../cvMenu/CvSectionMenuSummary';
 import type { CvMenuSection } from '../cvMenu/types';

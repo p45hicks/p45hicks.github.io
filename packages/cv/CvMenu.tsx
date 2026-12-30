@@ -1,4 +1,4 @@
-import type { ResumeSchema } from '.';
+import type { ResumeSchema } from './resume';
 
 import { buildCvMenuSections } from './cvMenu/buildCvMenuSections';
 import type { CvMenuContribution } from './cvMenu/types';
@@ -11,6 +11,7 @@ import type { CvMenuContribution } from './cvMenu/types';
  * other module contributions and passes them to the shared app shell.
  */
 export type { CvMenuContribution } from './cvMenu/types';
+export type { ResumeSchema };
 
 export function createCvSections(cv: ResumeSchema): CvMenuContribution[] {
   return buildCvMenuSections(cv).map((section) => ({

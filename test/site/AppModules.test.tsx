@@ -3,7 +3,7 @@ import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
-import type { ResumeSchema } from '@kurone-kito/jsonresume-types';
+import type { ResumeSchema } from '@p45hicks/cv';
 import AppModules from '@p45hicks/site';
 
 const name = 'Ada Example';

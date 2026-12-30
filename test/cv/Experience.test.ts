@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, it, expect, setSystemTime } from 'bun:test';
 
-import type { ResumeSchema } from '@kurone-kito/jsonresume-types';
+import type { ResumeSchema } from '@p45hicks/cv';
 import { Experience } from '@p45hicks/cv/Experience';
 
 const headings = (entries: { heading: string }[]) => entries.map((entry) => entry.heading);
